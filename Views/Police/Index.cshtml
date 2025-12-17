@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Radar Kontrol Paneli";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-warning text-dark d-flex align-items-center">
+                    <i class="bi bi-speedometer2 fs-3 me-2"></i>
+                    <div>
+                        <h5 class="mb-0 fw-bold">Trafik Polisi Radarı</h5>
+                        <small>İstemci (Client) Modülü</small>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-@TempData["Type"] alert-dismissible fade show" role="alert">
+                            @TempData["Message"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="SubmitRadar" method="post">
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Araç Plakası</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light"><i class="bi bi-car-front-fill"></i></span>
+                                <input type="text" name="plate" class="form-control fw-bold"
+                                       placeholder="Örn: 34AA101" required
+                                       style="text-transform:uppercase; letter-spacing: 2px;" />
+                            </div>
+                            <div class="form-text">Sistemde kayıtlı sürücü plakalarından birini giriniz.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Tespit Edilen Hız (km/s)</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light"><i class="bi bi-speedometer"></i></span>
+                                <input type="number" name="speed" class="form-control fw-bold text-danger"
+                                       placeholder="Örn: 120" required min="0" />
+                            </div>
+                        </div>
+
+                        <div class="alert alert-secondary d-flex align-items-center" role="alert">
+                            <i class="bi bi-shield-lock-fill fs-4 me-3"></i>
+                            <div>
+                                <small>
+                                    Gönderilen veriler <strong>DES</strong> ile şifrelenecek ve
+                                    <strong>RSA</strong> ile dijital olarak imzalanacaktır.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark btn-lg">
+                                <i class="bi bi-send-fill me-2"></i> Cezai İşlem Başlat
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
